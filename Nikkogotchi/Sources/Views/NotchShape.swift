@@ -2,11 +2,12 @@ import SwiftUI
 
 /// A shape that seamlessly extends the physical MacBook notch.
 ///
-/// The top portion matches the notch width (hidden behind the hardware).
-/// In expanded state the sides curve outward below the notch into a wider panel.
-/// On non-notch screens this is unused — the view falls back to RoundedRectangle.
+/// Width animates from notch-width (collapsed) to full window width (expanded),
+/// creating the effect of the notch "opening up" to cover the menu bar area.
+/// Top edge is always flat (hidden behind screen top / notch hardware).
+/// Bottom edge has rounded corners.
 struct NotchShape: Shape {
-    /// 0 = collapsed (notch-width throughout), 1 = fully expanded (bottleneck widens)
+    /// 0 = collapsed (notch-width), 1 = fully expanded (full window width)
     var expansion: CGFloat
 
     var animatableData: CGFloat {
@@ -15,82 +16,51 @@ struct NotchShape: Shape {
     }
 
     func path(in rect: CGRect) -> Path {
-        let notchHeight = ScreenInfo.notchHeight
         let notchWidth = ScreenInfo.notchWidth
         let cornerRadius = Constants.Window.notchCornerRadius
-        let bottleneckRadius = Constants.Window.notchBottleneckRadius
 
         let totalWidth = rect.width
         let totalHeight = rect.height
 
-        // The top "neck" width matches the notch + collapsed padding
         let neckWidth = notchWidth + Constants.Window.notchCollapsedPadding * 2
-        // The bottom body width interpolates between neck and total width
-        let bodyWidth = neckWidth + (totalWidth - neckWidth) * expansion
-
-        let neckLeft = (totalWidth - neckWidth) / 2
-        let neckRight = neckLeft + neckWidth
-        let bodyLeft = (totalWidth - bodyWidth) / 2
-        let bodyRight = bodyLeft + bodyWidth
-
-        // The vertical point where the neck ends and the curve begins
-        let curveTop = notchHeight
-        // How tall the transition curve is
-        let curveHeight = bottleneckRadius * 2 * expansion
-        let curveBottom = curveTop + curveHeight
+        let currentWidth = neckWidth + (totalWidth - neckWidth) * expansion
+        let left = (totalWidth - currentWidth) / 2
+        let right = left + currentWidth
+        let cr = min(cornerRadius, currentWidth / 2, totalHeight / 2)
 
         var path = Path()
 
-        // Start at top-left of the neck
-        path.move(to: CGPoint(x: neckLeft, y: 0))
+        path.move(to: CGPoint(x: left, y: 0))
 
-        // Top edge (hidden behind notch)
-        path.addLine(to: CGPoint(x: neckRight, y: 0))
+        // Top edge (hidden behind notch / screen top)
+        path.addLine(to: CGPoint(x: right, y: 0))
 
-        // Right side of the neck down to curve start
-        path.addLine(to: CGPoint(x: neckRight, y: curveTop))
+        // Right side down to bottom-right arc
+        path.addLine(to: CGPoint(x: right, y: totalHeight - cr))
 
-        // Right bezier curve: neck edge -> body edge
-        if expansion > 0.001 {
-            path.addCurve(
-                to: CGPoint(x: bodyRight, y: curveBottom),
-                control1: CGPoint(x: neckRight, y: curveTop + curveHeight * 0.6),
-                control2: CGPoint(x: bodyRight, y: curveBottom - curveHeight * 0.4)
-            )
-        }
-
-        // Right side down to bottom-right corner
-        path.addLine(to: CGPoint(x: bodyRight, y: totalHeight - cornerRadius))
-
-        // Bottom-right rounded corner
-        path.addQuadCurve(
-            to: CGPoint(x: bodyRight - cornerRadius, y: totalHeight),
-            control: CGPoint(x: bodyRight, y: totalHeight)
+        // Bottom-right corner
+        path.addArc(
+            center: CGPoint(x: right - cr, y: totalHeight - cr),
+            radius: cr,
+            startAngle: .degrees(0),
+            endAngle: .degrees(90),
+            clockwise: false
         )
 
         // Bottom edge
-        path.addLine(to: CGPoint(x: bodyLeft + cornerRadius, y: totalHeight))
+        path.addLine(to: CGPoint(x: left + cr, y: totalHeight))
 
-        // Bottom-left rounded corner
-        path.addQuadCurve(
-            to: CGPoint(x: bodyLeft, y: totalHeight - cornerRadius),
-            control: CGPoint(x: bodyLeft, y: totalHeight)
+        // Bottom-left corner
+        path.addArc(
+            center: CGPoint(x: left + cr, y: totalHeight - cr),
+            radius: cr,
+            startAngle: .degrees(90),
+            endAngle: .degrees(180),
+            clockwise: false
         )
 
-        // Left side up to curve end
-        path.addLine(to: CGPoint(x: bodyLeft, y: curveBottom))
-
-        // Left bezier curve: body edge -> neck edge
-        if expansion > 0.001 {
-            path.addCurve(
-                to: CGPoint(x: neckLeft, y: curveTop),
-                control1: CGPoint(x: bodyLeft, y: curveBottom - curveHeight * 0.4),
-                control2: CGPoint(x: neckLeft, y: curveTop + curveHeight * 0.6)
-            )
-        }
-
-        // Left side back up to start
-        path.addLine(to: CGPoint(x: neckLeft, y: 0))
+        // Left side back up
+        path.addLine(to: CGPoint(x: left, y: 0))
 
         path.closeSubpath()
         return path

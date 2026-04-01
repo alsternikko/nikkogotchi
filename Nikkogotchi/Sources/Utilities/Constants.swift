@@ -19,8 +19,6 @@ enum Constants {
 
         /// Corner radius for the visible bottom portion of the notch shape
         static let notchCornerRadius: CGFloat = 18
-        /// Radius of the bezier curve where the shape widens from notch to expanded
-        static let notchBottleneckRadius: CGFloat = 14
 
         // MARK: Fallback pill dimensions (non-notch screens)
 

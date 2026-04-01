@@ -18,7 +18,7 @@ final class NotchWindow: NSPanel {
 
         isOpaque = false
         backgroundColor = .clear
-        hasShadow = ScreenInfo.hasNotch
+        hasShadow = false
 
         collectionBehavior = [.canJoinAllSpaces, .stationary, .fullScreenAuxiliary]
 

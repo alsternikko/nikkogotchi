@@ -13,12 +13,19 @@ struct NotchView: View {
         ZStack {
             background
             content
-                .padding(.top, useNotchShape ? ScreenInfo.notchHeight : 0)
+                .padding(.top, contentTopPadding)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onTapGesture {
             animator.toggle()
         }
+    }
+
+    private var contentTopPadding: CGFloat {
+        guard useNotchShape else { return 0 }
+        // Collapsed: content sits below the physical notch
+        // Expanded: small top margin (notch area is covered by the wide black shape)
+        return animator.isExpanded ? 8 : ScreenInfo.notchHeight
     }
 
     // MARK: - Background
@@ -28,7 +35,6 @@ struct NotchView: View {
         if useNotchShape {
             NotchShape(expansion: animator.isExpanded ? 1 : 0)
                 .fill(Color.black)
-                .shadow(color: .black.opacity(0.5), radius: 12, x: 0, y: 6)
                 .animation(.spring(response: Constants.Window.animationResponse,
                                    dampingFraction: Constants.Window.animationDamping),
                            value: animator.isExpanded)
