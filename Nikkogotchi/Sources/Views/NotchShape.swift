@@ -49,7 +49,7 @@ struct NotchShape: Shape {
             radius: topCR,
             startAngle: .degrees(90),
             endAngle: .degrees(180),
-            clockwise: true
+            clockwise: false
         )
 
         // Top edge (full width including ears)

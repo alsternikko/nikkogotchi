@@ -18,7 +18,6 @@ final class DynamicIslandAnimator: ObservableObject {
     /// Expand the window with a spring-like animation.
     func expand() {
         guard !isExpanded else { return }
-        isExpanded = true
 
         NSAnimationContext.runAnimationGroup { context in
             context.duration = Constants.Window.animationResponse
@@ -26,12 +25,13 @@ final class DynamicIslandAnimator: ObservableObject {
             context.allowsImplicitAnimation = true
             window?.animator().setFrame(NotchPositioning.expandedFrame(), display: true)
         }
+
+        DispatchQueue.main.async { self.isExpanded = true }
     }
 
     /// Collapse the window back to notch/pill shape.
     func collapse() {
         guard isExpanded else { return }
-        isExpanded = false
 
         NSAnimationContext.runAnimationGroup { context in
             context.duration = Constants.Window.animationResponse
@@ -39,6 +39,8 @@ final class DynamicIslandAnimator: ObservableObject {
             context.allowsImplicitAnimation = true
             window?.animator().setFrame(NotchPositioning.collapsedFrame(), display: true)
         }
+
+        DispatchQueue.main.async { self.isExpanded = false }
     }
 
     /// Toggle between expanded and collapsed.
