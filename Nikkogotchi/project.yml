@@ -1,0 +1,44 @@
+name: Nikkogotchi
+options:
+  bundleIdPrefix: com.nikkogotchi
+  deploymentTarget:
+    macOS: "13.0"
+  xcodeVersion: "26.4"
+  generateEmptyDirectories: false
+
+settings:
+  base:
+    SWIFT_VERSION: "5"
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGNING_REQUIRED: "NO"
+    ENABLE_APP_SANDBOX: "NO"
+
+targets:
+  Nikkogotchi:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+    info:
+      path: Sources/App/Info.plist
+      properties:
+        LSUIElement: true
+        NSHighResolutionCapable: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nikkogotchi.app
+        INFOPLIST_FILE: Sources/App/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+        ENABLE_APP_SANDBOX: "NO"
+
+  NikkogotchiTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: Nikkogotchi
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: "YES"

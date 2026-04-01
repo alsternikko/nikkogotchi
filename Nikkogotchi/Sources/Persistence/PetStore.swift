@@ -7,7 +7,7 @@ final class PetStore: ObservableObject {
     @Published var petState: PetState
     @Published var hasChosenPet: Bool
 
-    private let lifecycle: PetLifecycle
+    private var lifecycle: PetLifecycle?
     private var saveDebounce: AnyCancellable?
 
     private static let saveURL: URL = {
@@ -18,7 +18,6 @@ final class PetStore: ObservableObject {
     }()
 
     init() {
-        // Try to load saved state
         if let loaded = PetStore.loadFromDisk() {
             self.petState = loaded
             self.hasChosenPet = true
@@ -27,24 +26,17 @@ final class PetStore: ObservableObject {
             self.hasChosenPet = false
         }
 
-        self.lifecycle = PetLifecycle(petStore: nil)
-
-        // Set lifecycle's petStore reference after init
-        // (PetLifecycle holds a weak reference)
         setupLifecycle()
         setupAutosave()
     }
 
     private func setupLifecycle() {
         let lc = PetLifecycle(petStore: self)
-        // Store reference (lifecycle is let, so we use a workaround)
-        // Actually, let's just start the cycle
         if hasChosenPet {
             lc.applyOfflineDecay()
             lc.start()
         }
-        // Keep a reference via saveDebounce area - lifecycle object lives via the timer's closure
-        _ = lc // Lifecycle keeps itself alive via its timer's strong self-reference
+        self.lifecycle = lc
     }
 
     private func setupAutosave() {
@@ -68,8 +60,10 @@ final class PetStore: ObservableObject {
         hasChosenPet = true
         save()
 
+        lifecycle?.stop()
         let lc = PetLifecycle(petStore: self)
         lc.start()
+        self.lifecycle = lc
     }
 
     // MARK: - Reset

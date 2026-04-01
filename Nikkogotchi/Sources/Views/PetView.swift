@@ -13,10 +13,10 @@ struct PetView: View {
             mood: petStore.petState.mood,
             fontSize: compact ? Constants.Fonts.asciiSmall : Constants.Fonts.asciiLarge
         )
-        .onChange(of: petStore.petState.mood) { _, newMood in
+        .onChange(of: petStore.petState.mood) { newMood in
             updateAnimation(mood: newMood)
         }
-        .onChange(of: petStore.petState.species) { _, _ in
+        .onChange(of: petStore.petState.species) { _ in
             updateAnimation(mood: petStore.petState.mood)
         }
         .onAppear {
