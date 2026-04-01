@@ -16,6 +16,9 @@ struct NotchView: View {
                 .padding(.top, contentTopPadding)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .animation(.spring(response: Constants.Window.animationResponse,
+                           dampingFraction: Constants.Window.animationDamping),
+                   value: animator.isExpanded)
         .onTapGesture {
             animator.toggle()
         }

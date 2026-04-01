@@ -35,28 +35,28 @@ struct NotchShape: Shape {
 
         var path = Path()
 
-        // Start on the left side, below the top-left arc
+        // Start on the left side, below the top-left concave ear
         path.move(to: CGPoint(x: left, y: topCR))
 
-        // Top-left outward arc
+        // Top-left concave ear (center at the corner point, outside the shape)
         path.addArc(
-            center: CGPoint(x: left + topCR, y: topCR),
+            center: CGPoint(x: left, y: 0),
             radius: topCR,
-            startAngle: .degrees(180),
-            endAngle: .degrees(270),
-            clockwise: false
+            startAngle: .degrees(90),
+            endAngle: .degrees(0),
+            clockwise: true
         )
 
         // Top edge
         path.addLine(to: CGPoint(x: right - topCR, y: 0))
 
-        // Top-right outward arc
+        // Top-right concave ear (center at the corner point, outside the shape)
         path.addArc(
-            center: CGPoint(x: right - topCR, y: topCR),
+            center: CGPoint(x: right, y: 0),
             radius: topCR,
-            startAngle: .degrees(270),
-            endAngle: .degrees(360),
-            clockwise: false
+            startAngle: .degrees(180),
+            endAngle: .degrees(90),
+            clockwise: true
         )
 
         // Right side down to bottom-right arc
