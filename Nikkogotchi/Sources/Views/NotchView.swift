@@ -1,14 +1,38 @@
 import SwiftUI
 
 /// Root SwiftUI view hosted inside the NotchWindow.
-/// Switches between collapsed (pill) and expanded (Dynamic Island) views.
+/// On notch screens the background uses NotchShape to blend with the hardware notch.
+/// On non-notch screens it falls back to a rounded pill / panel.
 struct NotchView: View {
     @ObservedObject var petStore: PetStore
     @ObservedObject var animator: DynamicIslandAnimator
 
+    private var useNotchShape: Bool { ScreenInfo.hasNotch }
+
     var body: some View {
         ZStack {
-            // Black background with rounded corners
+            background
+            content
+                .padding(.top, useNotchShape ? ScreenInfo.notchHeight : 0)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .onTapGesture {
+            animator.toggle()
+        }
+    }
+
+    // MARK: - Background
+
+    @ViewBuilder
+    private var background: some View {
+        if useNotchShape {
+            NotchShape(expansion: animator.isExpanded ? 1 : 0)
+                .fill(Color.black)
+                .shadow(color: .black.opacity(0.5), radius: 12, x: 0, y: 6)
+                .animation(.spring(response: Constants.Window.animationResponse,
+                                   dampingFraction: Constants.Window.animationDamping),
+                           value: animator.isExpanded)
+        } else {
             RoundedRectangle(
                 cornerRadius: animator.isExpanded
                     ? Constants.Window.expandedCornerRadius
@@ -16,29 +40,24 @@ struct NotchView: View {
             )
             .fill(Color.black)
             .shadow(color: .black.opacity(0.3), radius: 8, x: 0, y: 4)
-
-            // Content
-            if !petStore.hasChosenPet {
-                if animator.isExpanded {
-                    PetSelectionView(petStore: petStore)
-                } else {
-                    // Collapsed: show a hint to hover
-                    Text("🥚")
-                        .font(.system(size: 16))
-                }
-            } else if animator.isExpanded {
-                ExpandedView(petStore: petStore)
-            } else {
-                // Collapsed: show compact ASCII pet
-                CollapsedView(petStore: petStore)
-            }
         }
-        .frame(
-            maxWidth: .infinity,
-            maxHeight: .infinity
-        )
-        .onTapGesture {
-            animator.toggle()
+    }
+
+    // MARK: - Content
+
+    @ViewBuilder
+    private var content: some View {
+        if !petStore.hasChosenPet {
+            if animator.isExpanded {
+                PetSelectionView(petStore: petStore)
+            } else {
+                Text("🥚")
+                    .font(.system(size: 16))
+            }
+        } else if animator.isExpanded {
+            ExpandedView(petStore: petStore)
+        } else {
+            CollapsedView(petStore: petStore)
         }
     }
 }

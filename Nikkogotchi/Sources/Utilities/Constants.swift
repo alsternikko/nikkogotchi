@@ -6,19 +6,36 @@ enum Constants {
     // MARK: - Window Dimensions
 
     enum Window {
-        /// Collapsed pill dimensions
+        // MARK: Notch-integrated dimensions (used when a physical notch is present)
+
+        /// Extra width beyond the notch on each side in collapsed state
+        static let notchCollapsedPadding: CGFloat = 20
+        /// How far the visible area extends below the notch in collapsed state
+        static let notchCollapsedExtension: CGFloat = 34
+        /// Target width for the expanded panel
+        static let notchExpandedWidth: CGFloat = 360
+        /// How far the visible area extends below the notch in expanded state
+        static let notchExpandedExtension: CGFloat = 260
+
+        /// Corner radius for the visible bottom portion of the notch shape
+        static let notchCornerRadius: CGFloat = 18
+        /// Radius of the bezier curve where the shape widens from notch to expanded
+        static let notchBottleneckRadius: CGFloat = 14
+
+        // MARK: Fallback pill dimensions (non-notch screens)
+
         static let collapsedWidth: CGFloat = 200
         static let collapsedHeight: CGFloat = 36
         static let collapsedCornerRadius: CGFloat = 18
 
-        /// Expanded view dimensions
         static let expandedWidth: CGFloat = 320
         static let expandedHeight: CGFloat = 220
         static let expandedCornerRadius: CGFloat = 24
 
-        /// Animation spring parameters
-        static let animationResponse: Double = 0.35
-        static let animationDamping: Double = 0.8
+        // MARK: Animation
+
+        static let animationResponse: Double = 0.30
+        static let animationDamping: Double = 0.75
     }
 
     // MARK: - Pet Lifecycle Timing

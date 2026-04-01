@@ -15,26 +15,28 @@ final class DynamicIslandAnimator: ObservableObject {
         self.window = window
     }
 
-    /// Expand the window with a spring animation.
+    /// Expand the window with a spring-like animation.
     func expand() {
         guard !isExpanded else { return }
         isExpanded = true
 
         NSAnimationContext.runAnimationGroup { context in
             context.duration = Constants.Window.animationResponse
-            context.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+            context.timingFunction = CAMediaTimingFunction(controlPoints: 0.2, 1.0, 0.4, 1.0)
+            context.allowsImplicitAnimation = true
             window?.animator().setFrame(NotchPositioning.expandedFrame(), display: true)
         }
     }
 
-    /// Collapse the window back to pill shape.
+    /// Collapse the window back to notch/pill shape.
     func collapse() {
         guard isExpanded else { return }
         isExpanded = false
 
         NSAnimationContext.runAnimationGroup { context in
             context.duration = Constants.Window.animationResponse
-            context.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+            context.timingFunction = CAMediaTimingFunction(controlPoints: 0.4, 0.0, 0.2, 1.0)
+            context.allowsImplicitAnimation = true
             window?.animator().setFrame(NotchPositioning.collapsedFrame(), display: true)
         }
     }

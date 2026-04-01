@@ -13,22 +13,18 @@ final class NotchWindow: NSPanel {
     }
 
     private func configure() {
-        // Floating above normal windows
-        level = .statusBar + 1
+        // Render above the menu bar so the notch overlap region is on top
+        level = .statusBar + 2
 
-        // Transparent background
         isOpaque = false
         backgroundColor = .clear
-        hasShadow = false
+        hasShadow = ScreenInfo.hasNotch
 
-        // Visible on all Spaces, stays during Mission Control
         collectionBehavior = [.canJoinAllSpaces, .stationary, .fullScreenAuxiliary]
 
-        // Accept mouse events for hover and click
         ignoresMouseEvents = false
         acceptsMouseMovedEvents = true
 
-        // Don't become key window (don't steal focus)
         isMovable = false
         isMovableByWindowBackground = false
     }
