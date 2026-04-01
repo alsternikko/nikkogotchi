@@ -26,45 +26,50 @@ struct NotchShape: Shape {
         let currentWidth = neckWidth + (totalWidth - neckWidth) * expansion
         let left = (totalWidth - currentWidth) / 2
         let right = left + currentWidth
-        let cr = min(cornerRadius, currentWidth / 2, totalHeight / 2)
 
         let topCRCollapsed = Constants.Window.notchTopCornerRadiusCollapsed
         let topCRExpanded = Constants.Window.notchTopCornerRadiusExpanded
         let topCR = min(topCRCollapsed + (topCRExpanded - topCRCollapsed) * expansion,
                         currentWidth / 2, totalHeight / 2)
 
+        // Body is narrower than the full width — ears extend to full width at top
+        let bodyLeft = left + topCR
+        let bodyRight = right - topCR
+        let bodyWidth = bodyRight - bodyLeft
+        let cr = min(cornerRadius, bodyWidth / 2, totalHeight / 2)
+
         var path = Path()
 
-        // Start on the left side, below the top-left concave ear
-        path.move(to: CGPoint(x: left, y: topCR))
+        // Start at body left side, below the left ear
+        path.move(to: CGPoint(x: bodyLeft, y: topCR))
 
-        // Top-left concave ear (center at the corner point, outside the shape)
+        // Left ear: concave arc curving outward (leftward) from body to top edge
         path.addArc(
-            center: CGPoint(x: left, y: 0),
+            center: CGPoint(x: bodyLeft, y: 0),
             radius: topCR,
             startAngle: .degrees(90),
-            endAngle: .degrees(0),
+            endAngle: .degrees(180),
             clockwise: true
         )
 
-        // Top edge
-        path.addLine(to: CGPoint(x: right - topCR, y: 0))
+        // Top edge (full width including ears)
+        path.addLine(to: CGPoint(x: right, y: 0))
 
-        // Top-right concave ear (center at the corner point, outside the shape)
+        // Right ear: concave arc curving outward (rightward) from top edge to body
         path.addArc(
-            center: CGPoint(x: right, y: 0),
+            center: CGPoint(x: bodyRight, y: 0),
             radius: topCR,
-            startAngle: .degrees(180),
+            startAngle: .degrees(0),
             endAngle: .degrees(90),
-            clockwise: true
+            clockwise: false
         )
 
         // Right side down to bottom-right arc
-        path.addLine(to: CGPoint(x: right, y: totalHeight - cr))
+        path.addLine(to: CGPoint(x: bodyRight, y: totalHeight - cr))
 
         // Bottom-right corner
         path.addArc(
-            center: CGPoint(x: right - cr, y: totalHeight - cr),
+            center: CGPoint(x: bodyRight - cr, y: totalHeight - cr),
             radius: cr,
             startAngle: .degrees(0),
             endAngle: .degrees(90),
@@ -72,11 +77,11 @@ struct NotchShape: Shape {
         )
 
         // Bottom edge
-        path.addLine(to: CGPoint(x: left + cr, y: totalHeight))
+        path.addLine(to: CGPoint(x: bodyLeft + cr, y: totalHeight))
 
         // Bottom-left corner
         path.addArc(
-            center: CGPoint(x: left + cr, y: totalHeight - cr),
+            center: CGPoint(x: bodyLeft + cr, y: totalHeight - cr),
             radius: cr,
             startAngle: .degrees(90),
             endAngle: .degrees(180),
@@ -84,7 +89,7 @@ struct NotchShape: Shape {
         )
 
         // Left side back up
-        path.addLine(to: CGPoint(x: left, y: topCR))
+        path.addLine(to: CGPoint(x: bodyLeft, y: topCR))
 
         path.closeSubpath()
         return path

@@ -7,6 +7,7 @@ final class NotchWindowController: NSWindowController {
     private let animator = DynamicIslandAnimator()
     private var trackingArea: NSTrackingArea?
     private var screenChangeObserver: Any?
+    private var collapseTimer: DispatchWorkItem?
 
     init(petStore: PetStore) {
         self.petStore = petStore
@@ -70,11 +71,18 @@ final class NotchWindowController: NSWindowController {
     // MARK: - Hover Events
 
     override func mouseEntered(with event: NSEvent) {
+        collapseTimer?.cancel()
+        collapseTimer = nil
         animator.expand()
     }
 
     override func mouseExited(with event: NSEvent) {
-        animator.collapse()
+        collapseTimer?.cancel()
+        let work = DispatchWorkItem { [weak self] in
+            self?.animator.collapse()
+        }
+        collapseTimer = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15, execute: work)
     }
 
     // MARK: - Screen Changes
