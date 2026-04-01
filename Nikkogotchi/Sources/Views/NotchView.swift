@@ -35,9 +35,6 @@ struct NotchView: View {
         if useNotchShape {
             NotchShape(expansion: animator.isExpanded ? 1 : 0)
                 .fill(Color.black)
-                .animation(.spring(response: Constants.Window.animationResponse,
-                                   dampingFraction: Constants.Window.animationDamping),
-                           value: animator.isExpanded)
         } else {
             RoundedRectangle(
                 cornerRadius: animator.isExpanded
@@ -56,14 +53,18 @@ struct NotchView: View {
         if !petStore.hasChosenPet {
             if animator.isExpanded {
                 PetSelectionView(petStore: petStore)
+                    .transition(.opacity)
             } else {
                 Text("🥚")
                     .font(.system(size: 16))
+                    .transition(.opacity)
             }
         } else if animator.isExpanded {
             ExpandedView(petStore: petStore)
+                .transition(.opacity)
         } else {
             CollapsedView(petStore: petStore)
+                .transition(.opacity)
         }
     }
 }

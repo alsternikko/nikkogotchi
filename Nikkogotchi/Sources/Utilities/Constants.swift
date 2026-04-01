@@ -19,6 +19,10 @@ enum Constants {
 
         /// Corner radius for the visible bottom portion of the notch shape
         static let notchCornerRadius: CGFloat = 18
+        /// Top corner radius in collapsed state (subtle)
+        static let notchTopCornerRadiusCollapsed: CGFloat = 6
+        /// Top corner radius in expanded state (prominent)
+        static let notchTopCornerRadiusExpanded: CGFloat = 16
 
         // MARK: Fallback pill dimensions (non-notch screens)
 

@@ -28,12 +28,36 @@ struct NotchShape: Shape {
         let right = left + currentWidth
         let cr = min(cornerRadius, currentWidth / 2, totalHeight / 2)
 
+        let topCRCollapsed = Constants.Window.notchTopCornerRadiusCollapsed
+        let topCRExpanded = Constants.Window.notchTopCornerRadiusExpanded
+        let topCR = min(topCRCollapsed + (topCRExpanded - topCRCollapsed) * expansion,
+                        currentWidth / 2, totalHeight / 2)
+
         var path = Path()
 
-        path.move(to: CGPoint(x: left, y: 0))
+        // Start on the left side, below the top-left arc
+        path.move(to: CGPoint(x: left, y: topCR))
 
-        // Top edge (hidden behind notch / screen top)
-        path.addLine(to: CGPoint(x: right, y: 0))
+        // Top-left outward arc
+        path.addArc(
+            center: CGPoint(x: left + topCR, y: topCR),
+            radius: topCR,
+            startAngle: .degrees(180),
+            endAngle: .degrees(270),
+            clockwise: false
+        )
+
+        // Top edge
+        path.addLine(to: CGPoint(x: right - topCR, y: 0))
+
+        // Top-right outward arc
+        path.addArc(
+            center: CGPoint(x: right - topCR, y: topCR),
+            radius: topCR,
+            startAngle: .degrees(270),
+            endAngle: .degrees(360),
+            clockwise: false
+        )
 
         // Right side down to bottom-right arc
         path.addLine(to: CGPoint(x: right, y: totalHeight - cr))
@@ -60,7 +84,7 @@ struct NotchShape: Shape {
         )
 
         // Left side back up
-        path.addLine(to: CGPoint(x: left, y: 0))
+        path.addLine(to: CGPoint(x: left, y: topCR))
 
         path.closeSubpath()
         return path
