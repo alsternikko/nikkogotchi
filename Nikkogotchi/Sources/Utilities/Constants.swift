@@ -11,7 +11,7 @@ enum Constants {
         /// Extra width beyond the notch on each side in collapsed state
         static let notchCollapsedPadding: CGFloat = 20
         /// How far the visible area extends below the notch in collapsed state
-        static let notchCollapsedExtension: CGFloat = 34
+        static let notchCollapsedExtension: CGFloat = 30
         /// Target width for the expanded panel
         static let notchExpandedWidth: CGFloat = 360
         /// How far the visible area extends below the notch in expanded state
@@ -24,15 +24,19 @@ enum Constants {
         /// Top corner radius in expanded state (prominent)
         static let notchTopCornerRadiusExpanded: CGFloat = 16
 
-        // MARK: Fallback pill dimensions (non-notch screens)
+        // MARK: Tab dimensions (non-notch screens, top-aligned)
 
-        static let collapsedWidth: CGFloat = 200
-        static let collapsedHeight: CGFloat = 36
-        static let collapsedCornerRadius: CGFloat = 18
+        static let tabCollapsedWidth: CGFloat = 220
+        static let tabCollapsedHeight: CGFloat = 30
+        static let tabExpandedWidth: CGFloat = 360
+        static let tabExpandedHeight: CGFloat = 260
 
-        static let expandedWidth: CGFloat = 320
-        static let expandedHeight: CGFloat = 220
-        static let expandedCornerRadius: CGFloat = 24
+        /// Concave shoulder fillet radius in collapsed state (small wings)
+        static let tabTopCornerRadiusCollapsed: CGFloat = 6
+        /// Concave shoulder fillet radius in expanded state (prominent wings)
+        static let tabTopCornerRadiusExpanded: CGFloat = 16
+        /// Convex bottom corner radius
+        static let tabBottomCornerRadius: CGFloat = 18
 
         // MARK: Animation
 

@@ -85,11 +85,16 @@ final class NotchWindowController: NSWindowController {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.15, execute: work)
     }
 
-    // MARK: - Screen Changes
+    // MARK: - Screen Management
 
+    /// Called by AppDelegate when the user picks a different display.
+    func moveToPreferredScreen() {
+        animator.resetForScreenChange()
+    }
+
+    /// Re-resolve the preferred screen after a display connect/disconnect.
     private func handleScreenChange() {
-        guard let window = window else { return }
-        NotchPositioning.repositionWindow(window, expanded: animator.isExpanded)
+        animator.resetForScreenChange()
     }
 
     override func showWindow(_ sender: Any?) {

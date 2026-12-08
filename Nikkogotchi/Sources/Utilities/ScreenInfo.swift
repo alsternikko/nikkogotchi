@@ -1,44 +1,44 @@
 import AppKit
 
-/// Utility for detecting screen geometry and notch presence
+/// Utility for detecting screen geometry and notch presence.
+///
+/// Every query accepts an optional `NSScreen` parameter. When omitted the
+/// user's preferred screen (via ``ScreenPreference``) is used automatically.
 enum ScreenInfo {
-    /// Whether the main screen has a physical notch (newer MacBooks)
-    static var hasNotch: Bool {
-        guard let screen = NSScreen.main else { return false }
+
+    // MARK: - Notch detection
+
+    static func hasNotch(on screen: NSScreen = ScreenPreference.targetScreen) -> Bool {
         if #available(macOS 12.0, *) {
             return screen.safeAreaInsets.top > 0
         }
         return false
     }
 
-    /// The main screen's frame
-    static var screenFrame: NSRect {
-        NSScreen.main?.frame ?? .zero
+    // MARK: - Frame helpers
+
+    static func screenFrame(on screen: NSScreen = ScreenPreference.targetScreen) -> NSRect {
+        screen.frame
     }
 
-    /// The visible frame (excluding menu bar and dock)
-    static var visibleFrame: NSRect {
-        NSScreen.main?.visibleFrame ?? .zero
+    static func visibleFrame(on screen: NSScreen = ScreenPreference.targetScreen) -> NSRect {
+        screen.visibleFrame
     }
 
-    /// The height of the menu bar
-    static var menuBarHeight: CGFloat {
-        guard let screen = NSScreen.main else { return 24 }
-        return screen.frame.height - screen.visibleFrame.height - screen.visibleFrame.origin.y
+    static func menuBarHeight(on screen: NSScreen = ScreenPreference.targetScreen) -> CGFloat {
+        screen.frame.height - screen.visibleFrame.height - screen.visibleFrame.origin.y
     }
 
-    /// The physical notch height from safeAreaInsets.
-    static var notchHeight: CGFloat {
-        guard let screen = NSScreen.main else { return 0 }
+    // MARK: - Notch geometry
+
+    static func notchHeight(on screen: NSScreen = ScreenPreference.targetScreen) -> CGFloat {
         if #available(macOS 12.0, *) {
             return screen.safeAreaInsets.top
         }
         return 0
     }
 
-    /// Dynamically calculated notch width using auxiliary screen areas.
-    static var notchWidth: CGFloat {
-        guard let screen = NSScreen.main else { return 0 }
+    static func notchWidth(on screen: NSScreen = ScreenPreference.targetScreen) -> CGFloat {
         if #available(macOS 12.0, *) {
             guard screen.safeAreaInsets.top > 0 else { return 0 }
             let leftPadding = screen.auxiliaryTopLeftArea?.width ?? 0
@@ -48,16 +48,15 @@ enum ScreenInfo {
         return 0
     }
 
-    /// The exact rectangle of the physical notch in screen coordinates, or nil on non-notch screens.
-    static var notchRect: NSRect? {
-        guard hasNotch else { return nil }
-        let screen = screenFrame
-        let w = notchWidth
-        let h = notchHeight
+    static func notchRect(on screen: NSScreen = ScreenPreference.targetScreen) -> NSRect? {
+        guard hasNotch(on: screen) else { return nil }
+        let frame = screenFrame(on: screen)
+        let w = notchWidth(on: screen)
+        let h = notchHeight(on: screen)
         guard w > 0, h > 0 else { return nil }
 
-        let x = screen.origin.x + (screen.width - w) / 2
-        let y = screen.maxY - h
+        let x = frame.origin.x + (frame.width - w) / 2
+        let y = frame.maxY - h
         return NSRect(x: x, y: y, width: w, height: h)
     }
 }
