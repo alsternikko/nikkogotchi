@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  canvas { display: block; flex-shrink: 0; }
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<script>
+(function() {
+  var CANVAS_W = 420;
+  var CANVAS_H = 320;
+
+  var canvas = document.getElementById('sky');
+  var ctx = canvas.getContext('2d');
+  canvas.width = CANVAS_W;
+  canvas.height = CANVAS_H;
+
+  var STAR_CHARS = ['*', '\u00B7', '.', '\u2726', '\u2727', '\u22C6', '+'];
+  var TRAIL_CHARS = ['\u00B7', '\u2013', '\u00B7', '+'];
+  var STAR_COUNT = 40;
+  var FONT_SIZE = 10;
+  var FONT = FONT_SIZE + 'px monospace';
+
+  var stars = [];
+  var shootingStars = [];
+  var nextShootingStarTime = 0;
+
+  function initStars() {
+    for (var i = 0; i < STAR_COUNT; i++) {
+      stars.push({
+        x: Math.random() * CANVAS_W,
+        y: Math.random() * CANVAS_H,
+        char: STAR_CHARS[Math.floor(Math.random() * STAR_CHARS.length)],
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.3 + Math.random() * 0.7,
+        minAlpha: 0.05 + Math.random() * 0.1,
+        maxAlpha: 0.4 + Math.random() * 0.4
+      });
+    }
+  }
+
+  function scheduleShootingStar(now) {
+    nextShootingStarTime = now + 5000 + Math.random() * 3000;
+  }
+
+  function spawnShootingStar(now) {
+    var startX = Math.random() * CANVAS_W * 0.8 + CANVAS_W * 0.1;
+    var startY = Math.random() * CANVAS_H * 0.4;
+    var angle = Math.PI * 0.15 + Math.random() * Math.PI * 0.2;
+    var len = 4 + Math.floor(Math.random() * 3);
+    var spacing = FONT_SIZE * 1.2;
+
+    var ss = {
+      startX: startX,
+      startY: startY,
+      dx: Math.cos(angle),
+      dy: Math.sin(angle),
+      length: len,
+      spacing: spacing,
+      spawnTime: now,
+      duration: 600 + Math.random() * 400,
+      chars: []
+    };
+
+    for (var j = 0; j < len; j++) {
+      ss.chars.push(TRAIL_CHARS[j % TRAIL_CHARS.length]);
+    }
+
+    shootingStars.push(ss);
+  }
+
+  function draw(now) {
+    ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+    ctx.font = FONT;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    var t = now / 1000;
+
+    for (var s = 0; s < stars.length; s++) {
+      var star = stars[s];
+      var wave = Math.sin(t * star.speed + star.phase);
+      var alpha = star.minAlpha + (star.maxAlpha - star.minAlpha) * (wave * 0.5 + 0.5);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(star.char, star.x, star.y);
+    }
+
+    for (var i = shootingStars.length - 1; i >= 0; i--) {
+      var ss = shootingStars[i];
+      var elapsed = now - ss.spawnTime;
+      var progress = Math.min(elapsed / ss.duration, 1);
+
+      if (progress >= 1) {
+        shootingStars.splice(i, 1);
+        continue;
+      }
+
+      var headPos = progress * (ss.length + 2);
+
+      for (var j = 0; j < ss.length; j++) {
+        var charPos = headPos - j;
+        if (charPos < 0 || charPos > ss.length + 1) continue;
+
+        var fadeIn = Math.min(charPos, 1);
+        var fadeOut = 1 - Math.max(0, (progress - 0.4) / 0.6);
+        var trailFade = 1 - (j / ss.length) * 0.6;
+        var a = fadeIn * fadeOut * trailFade;
+
+        if (a <= 0) continue;
+
+        var px = ss.startX + (charPos * ss.spacing) * ss.dx;
+        var py = ss.startY + (charPos * ss.spacing) * ss.dy;
+
+        ctx.globalAlpha = Math.max(0, Math.min(1, a));
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(ss.chars[j], px, py);
+      }
+    }
+
+    ctx.globalAlpha = 1;
+
+    if (now >= nextShootingStarTime) {
+      spawnShootingStar(now);
+      scheduleShootingStar(now);
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  initStars();
+  scheduleShootingStar(performance.now());
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		12A61C822ACD2C3F67E60AC0 /* ExpandedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B475F09149C66DAB4C201EBF /* ExpandedView.swift */; };
+		12F3B43C8DC70407462C84AE /* NightSkyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A05C9FB63D680CDCA3BDF2BC /* NightSkyView.swift */; };
 		1889A6557B1EB342F5D5AEB0 /* FileToFoodMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56788EBDBB329CCD8215B134 /* FileToFoodMapper.swift */; };
 		1948FD9206360FB754F16C71 /* NikkogotchiApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAD3A282D7ED922D5F30C7F1 /* NikkogotchiApp.swift */; };
 		1D27739C50E03EB433F6BEAF /* ASCIIRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6BF9239F68BD8BA2467EA4 /* ASCIIRenderer.swift */; };
@@ -16,10 +17,12 @@
 		4FC902084F7A4DD66CD3E701 /* PetStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30034A611BCAB652A5B21352 /* PetStats.swift */; };
 		54543A61713367158B0FA4BF /* ButtonBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1751C28B8007D323A08E29B /* ButtonBarView.swift */; };
 		5BA77A4E1CDF79446FAC65CB /* NotchShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3CD82B4C04919E066CBB70D /* NotchShape.swift */; };
+		5C401ACC0468E4999376D7B1 /* Resources in Resources */ = {isa = PBXBuildFile; fileRef = D5FD75491534DFB9F88525DD /* Resources */; };
 		5E37334F4FE58B7674ACFDA3 /* PetLifecycleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13FC586E874F2987CF12EEE7 /* PetLifecycleTests.swift */; };
 		6AD345D2C8033421C88F1D19 /* PetSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2142CF37448A4AD43633646 /* PetSelectionView.swift */; };
 		6DF2CC0DA00131FCA01CB727 /* FoodType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB8B10ACCD04EB237455818 /* FoodType.swift */; };
 		7DA3CA5E33D7417189BAF733 /* PetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43C7ADDF4188C41595DFF3CB /* PetView.swift */; };
+		8349191F151EF5B6DD6D8EE7 /* ScreenPreference.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC2D8E058B24876697B44E45 /* ScreenPreference.swift */; };
 		839D9E365132E77217771869 /* ASCIIArtLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD5AE498D0677676C7A30F70 /* ASCIIArtLibrary.swift */; };
 		8C9D64D7B37056358FD516E5 /* ScreenInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 513BA3E2C9DF18648BE85F9C /* ScreenInfo.swift */; };
 		8DCABE0F22CC58D26F541523 /* PetStateMachineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00F76704CAD724E47EF88A0 /* PetStateMachineTests.swift */; };
@@ -31,6 +34,7 @@
 		BA94AA84CB7282EAD55F3449 /* NotchWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4AAB8D0905DE26FF903C0E /* NotchWindow.swift */; };
 		BAC4FA88C5DCA0624A41FF07 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D471891AD4428AA17FFB0355 /* AppDelegate.swift */; };
 		CD26E1BDA9B4A80AAE43119B /* PetSpecies.swift in Sources */ = {isa = PBXBuildFile; fileRef = F47088A4AE11FE182A8369DF /* PetSpecies.swift */; };
+		CFFAA645CE367D9168174A71 /* TabShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26A2FBCC0A27B530D013DE33 /* TabShape.swift */; };
 		D1AB2FCA3954551436E77084 /* PetStateMachine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EA6461EC7A4FC22A77CFD8D /* PetStateMachine.swift */; };
 		D764C76D63985E63FFA8F5C5 /* ASCIIAnimatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6B340C4FB5409B01D654DF /* ASCIIAnimatorTests.swift */; };
 		F42BCA3114046537DC918B00 /* PetLifecycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2C247737E5D1FB46B027F80 /* PetLifecycle.swift */; };
@@ -49,6 +53,7 @@
 
 /* Begin PBXFileReference section */
 		13FC586E874F2987CF12EEE7 /* PetLifecycleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetLifecycleTests.swift; sourceTree = "<group>"; };
+		26A2FBCC0A27B530D013DE33 /* TabShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabShape.swift; sourceTree = "<group>"; };
 		2DE14C536E2C96D53135C508 /* DynamicIslandAnimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DynamicIslandAnimator.swift; sourceTree = "<group>"; };
 		30034A611BCAB652A5B21352 /* PetStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetStats.swift; sourceTree = "<group>"; };
 		338DE16DB9E28C7FF4171C71 /* NotchPositioning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchPositioning.swift; sourceTree = "<group>"; };
@@ -64,6 +69,7 @@
 		8ABF3F1D7B321383D9463E15 /* PetStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetStore.swift; sourceTree = "<group>"; };
 		8EA6461EC7A4FC22A77CFD8D /* PetStateMachine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetStateMachine.swift; sourceTree = "<group>"; };
 		A00F76704CAD724E47EF88A0 /* PetStateMachineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetStateMachineTests.swift; sourceTree = "<group>"; };
+		A05C9FB63D680CDCA3BDF2BC /* NightSkyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightSkyView.swift; sourceTree = "<group>"; };
 		A3CD82B4C04919E066CBB70D /* NotchShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchShape.swift; sourceTree = "<group>"; };
 		A8A94199187D9C7415EB1C45 /* NotchWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchWindowController.swift; sourceTree = "<group>"; };
 		B475F09149C66DAB4C201EBF /* ExpandedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpandedView.swift; sourceTree = "<group>"; };
@@ -73,9 +79,11 @@
 		D1751C28B8007D323A08E29B /* ButtonBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonBarView.swift; sourceTree = "<group>"; };
 		D2C247737E5D1FB46B027F80 /* PetLifecycle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetLifecycle.swift; sourceTree = "<group>"; };
 		D471891AD4428AA17FFB0355 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		D5FD75491534DFB9F88525DD /* Resources */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Resources; path = Sources/Resources; sourceTree = SOURCE_ROOT; };
 		DD5AE498D0677676C7A30F70 /* ASCIIArtLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ASCIIArtLibrary.swift; sourceTree = "<group>"; };
 		DE6BF9239F68BD8BA2467EA4 /* ASCIIRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ASCIIRenderer.swift; sourceTree = "<group>"; };
 		EAD3A282D7ED922D5F30C7F1 /* NikkogotchiApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NikkogotchiApp.swift; sourceTree = "<group>"; };
+		EC2D8E058B24876697B44E45 /* ScreenPreference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenPreference.swift; sourceTree = "<group>"; };
 		EC6B340C4FB5409B01D654DF /* ASCIIAnimatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ASCIIAnimatorTests.swift; sourceTree = "<group>"; };
 		F2142CF37448A4AD43633646 /* PetSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetSelectionView.swift; sourceTree = "<group>"; };
 		F47088A4AE11FE182A8369DF /* PetSpecies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetSpecies.swift; sourceTree = "<group>"; };
@@ -87,6 +95,7 @@
 			children = (
 				88AAD6EE4B92CCCD98FD2148 /* Constants.swift */,
 				513BA3E2C9DF18648BE85F9C /* ScreenInfo.swift */,
+				EC2D8E058B24876697B44E45 /* ScreenPreference.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -116,6 +125,7 @@
 		4FF9BFCF84F2A88C2B19F5B1 = {
 			isa = PBXGroup;
 			children = (
+				D5FD75491534DFB9F88525DD /* Resources */,
 				5CE1AAC10D679A00BEF422C3 /* Sources */,
 				A8E632B99F14935210535B24 /* Tests */,
 				A45916491D850EEFE484BB0A /* Products */,
@@ -160,10 +170,12 @@
 			children = (
 				D1751C28B8007D323A08E29B /* ButtonBarView.swift */,
 				B475F09149C66DAB4C201EBF /* ExpandedView.swift */,
+				A05C9FB63D680CDCA3BDF2BC /* NightSkyView.swift */,
 				A3CD82B4C04919E066CBB70D /* NotchShape.swift */,
 				CC65A59669EC212EE945F7AF /* NotchView.swift */,
 				F2142CF37448A4AD43633646 /* PetSelectionView.swift */,
 				43C7ADDF4188C41595DFF3CB /* PetView.swift */,
+				26A2FBCC0A27B530D013DE33 /* TabShape.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -233,6 +245,7 @@
 			buildConfigurationList = C3894F5DA52636F1D0319DB1 /* Build configuration list for PBXNativeTarget "Nikkogotchi" */;
 			buildPhases = (
 				AB80EA5AB3F2C1E284F12063 /* Sources */,
+				50AD653F288D0C512622CC68 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -276,6 +289,17 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		50AD653F288D0C512622CC68 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5C401ACC0468E4999376D7B1 /* Resources in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		3179A433ED6EDE34B52CBDBE /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -301,6 +325,7 @@
 				12A61C822ACD2C3F67E60AC0 /* ExpandedView.swift in Sources */,
 				1889A6557B1EB342F5D5AEB0 /* FileToFoodMapper.swift in Sources */,
 				6DF2CC0DA00131FCA01CB727 /* FoodType.swift in Sources */,
+				12F3B43C8DC70407462C84AE /* NightSkyView.swift in Sources */,
 				1948FD9206360FB754F16C71 /* NikkogotchiApp.swift in Sources */,
 				9CE807F148D8233269728F9E /* NotchPositioning.swift in Sources */,
 				5BA77A4E1CDF79446FAC65CB /* NotchShape.swift in Sources */,
@@ -316,6 +341,8 @@
 				B938AD5BF7FFE88147E41DE3 /* PetStore.swift in Sources */,
 				7DA3CA5E33D7417189BAF733 /* PetView.swift in Sources */,
 				8C9D64D7B37056358FD516E5 /* ScreenInfo.swift in Sources */,
+				8349191F151EF5B6DD6D8EE7 /* ScreenPreference.swift in Sources */,
+				CFFAA645CE367D9168174A71 /* TabShape.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
