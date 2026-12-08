@@ -9,7 +9,7 @@ Sammanställd 2026-12-08. Allt under "Verifierat idag" är kört och kontrollera
 - **Vad:** En macOS-app i Tamagotchi-stil. Ett ASCII-husdjur (kanin eller katt) bor i ett svart fält som smälter ihop med MacBookens fysiska notch och expanderar vid hover, ungefär som Apples Dynamic Island. Bakom husdjuret finns en animerad ASCII-stjärnhimmel.
 - **Status:** V2 ("ASCII Edition") fungerar från början till slut. Fokus har legat på att notchen ska kännas native och på det visuella (form, animation, stjärnhimmel, stöd för flera skärmar). Spelmekaniken finns men är inte balanserad eller putsad.
 - **Verifierat idag:** `xcodebuild build` lyckas (Xcode 27.2). Alla 29 enhetstester går igenom.
-- **⚠️ Viktigast först:** Det mesta av arbetet finns **bara lokalt**. GitHub (`origin`) har bara den första commiten. 7 lokala commits är inte pushade, och 14 ändrade plus 4 nya filer är inte ens committade. Committa och pusha innan något annat görs. Det gäller särskilt om Claude ska jobba från GitHub, till exempel i Claude Code på webben.
+- **Git:** Allt arbete är committat och pushat till `origin/claude/tamagotchi-widget-planning-qTUsA` (senast 2026-12-08). GitHub speglar alltså det aktuella läget.
 - **Byggflöde:** Ändra koden → kör `cd Nikkogotchi && xcodegen generate` om filer har lagts till, tagits bort eller bytt namn → Niklas bygger själv med **Cmd+R i Xcode** och testar på sin egen dator.
 
 ---
@@ -64,8 +64,8 @@ Repot klonades till `~/My-projects/nikkogotchi`. Alla commits nedan är gjorda a
 | `21b34df` | Öronen pekar utåt rätt. **150 ms fördröjning innan collapse** i `NotchWindowController` mot oscillation vid kanten av tracking area. |
 | `7bd1f5f` | Fix för båg-riktningen på vänster öra. `isExpanded` skjuts till nästa run loop. |
 
-### Fas C – Ocommittat arbete (2026-04-01 till 2026-04-15)
-Inget av detta är committat:
+### Fas C – Arbete som låg ocommittat (2026-04-01 till 2026-04-15)
+Det här arbetet låg ocommittat fram till 2026-12-08. Då committades det som `2d98cf9`, `012915a` och `d66067b` (se avsnitt 8):
 
 1. **Notch-formen blev rätt till slut** (se avsnitt 6.1). Niklas fick ta fram en exakt geometrisk beskrivning och en annoterad SVG (nu i `docs/notch_shape_annotated.svg`) innan det fungerade.
 2. **Nytt animationsupplägg:** fönsterramen hoppar direkt till sin nya storlek och SwiftUI animerar formen (se 6.2). Ersätter NSAnimationContext helt.
@@ -274,18 +274,20 @@ AI-agenter gjorde gång på gång antingen en vanlig avrundad rektangel eller et
 ## 8. Git-läge
 
 - **Branch:** `claude/tamagotchi-widget-planning-qTUsA`. Den är också default-branch på GitHub. Det finns inga andra brancher.
-- **Remote:** `https://github.com/alsternikko/nikkogotchi.git`. Den har **bara** `ed8e99c`.
-- **Lokalt:** 7 commits före remote (`1f329e8` … `7bd1f5f`).
-- **Ocommittat:** 14 ändrade filer (bland annat `project.pbxproj`, `project.yml`, de flesta vyer, fönsterklasser och utilities) och nya filer: `Sources/Resources/`, `ScreenPreference.swift`, `NightSkyView.swift`, `TabShape.swift`. Från den här överlämningen tillkommer `HANDOFF.md`, `CLAUDE.md` och `docs/`.
+- **Remote:** `https://github.com/alsternikko/nikkogotchi.git`. Lokalt och remote är i synk.
+- **Fram till 2026-12-08** hade remote bara `ed8e99c`. Då pushades de 7 Cursor-commitsen från april och det ocommittade arbetet, uppdelat i fyra commits:
+  - `2d98cf9` – val av skärm, TabShape, slutlig notch-geometri och det nya animationsupplägget
+  - `012915a` – terminalstil och Google Sans Code
+  - `d66067b` – stjärnhimmel, NotchView och det regenererade Xcode-projektet
+  - `37203d8` – HANDOFF.md, CLAUDE.md och `docs/`
+- De två första commitsen bygger inte var för sig, eftersom `project.pbxproj` och `NotchView.swift` kom med först i `d66067b`. Läget från och med `d66067b` är verifierat: bygget lyckas och de 29 testerna går igenom.
 - `.build/` (SPM) finns lokalt men är gitignorerad.
-
-**Rekommendation:** Committa i logiska steg, till exempel (1) skärmstöd och TabShape, (2) terminalstil och typsnitt, (3) stjärnhimmel, (4) dokumentation. Pusha sedan.
 
 ---
 
 ## 9. Föreslagna nästa steg (i prioritetsordning)
 
-1. Committa och pusha allt (avsnitt 8).
+1. ~~Committa och pusha allt~~ (klart 2026-12-08).
 2. Låt Niklas bekräfta visuellt att layoutfixen i collapsed-läge fungerar.
 3. Registrera Google Sans Code (avsnitt 7.1).
 4. Rätta offline-decay och ta ställning till hur hård svälten ska vara (7.2–7.3).
