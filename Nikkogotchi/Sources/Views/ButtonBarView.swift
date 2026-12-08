@@ -1,20 +1,19 @@
 import SwiftUI
 
-/// Three context-sensitive action buttons, inspired by the original Tamagotchi's A/B/C buttons.
+/// Three context-sensitive action buttons styled as terminal commands.
 struct ButtonBarView: View {
     @ObservedObject var petStore: PetStore
 
     var body: some View {
         let actions = PetActionContext.actions(for: petStore.petState)
 
-        HStack(spacing: 16) {
+        HStack(spacing: 12) {
             ForEach(actions) { action in
                 Button(action: {
                     withAnimation(.spring(response: 0.2, dampingFraction: 0.6)) {
                         petStore.processEvent(action.event)
                     }
 
-                    // Reset transient moods after a delay
                     if case .eating = petStore.petState.mood {
                         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
                             if petStore.petState.mood == .eating {
@@ -31,16 +30,14 @@ struct ButtonBarView: View {
                         }
                     }
                 }) {
-                    VStack(spacing: 4) {
-                        Text(action.icon)
-                            .font(.system(size: Constants.Fonts.buttonFont))
-                        Text(action.label)
-                            .font(.system(size: 8, design: .monospaced))
-                            .foregroundColor(.white.opacity(0.7))
-                    }
-                    .frame(width: 60, height: 44)
-                    .background(Color.white.opacity(0.1))
-                    .cornerRadius(10)
+                    Text("[\(action.label.uppercased())]")
+                        .font(Constants.Fonts.code(size: Constants.Fonts.labelFont, weight: .medium))
+                        .foregroundColor(.white.opacity(0.8))
+                        .frame(width: 64, height: 32)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 4)
+                                .stroke(Color.white.opacity(0.2), lineWidth: 1)
+                        )
                 }
                 .buttonStyle(.plain)
             }

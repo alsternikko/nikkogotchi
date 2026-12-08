@@ -6,21 +6,17 @@ struct ExpandedView: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            // Pet ASCII art
             PetView(petStore: petStore, compact: false)
                 .frame(maxHeight: 100)
 
-            // Stat bars
             if petStore.petState.isAlive && petStore.petState.growthStage != .egg {
                 StatsView(petState: petStore.petState)
             }
 
-            // Growth stage label
-            Text(stageLabel)
-                .font(.system(size: 9, design: .monospaced))
+            Text("> \(stageLabel)")
+                .font(Constants.Fonts.code(size: Constants.Fonts.labelFont))
                 .foregroundColor(.white.opacity(0.5))
 
-            // Action buttons
             ButtonBarView(petStore: petStore)
         }
         .padding(.horizontal, 16)
@@ -31,18 +27,18 @@ struct ExpandedView: View {
         let stage = petStore.petState.growthStage.rawValue.capitalized
         let species = petStore.petState.species.displayName
         if !petStore.petState.isAlive {
-            return "\(species) · R.I.P."
+            return "\(species) // R.I.P."
         }
-        return "\(species) · \(stage)"
+        return "\(species) // \(stage)"
     }
 }
 
-/// Displays hunger, happiness, and health as heart-based stat bars.
+/// Displays hunger, happiness, and health as ASCII stat bars.
 struct StatsView: View {
     let petState: PetState
 
     var body: some View {
-        HStack(spacing: 20) {
+        HStack(spacing: 16) {
             statBar(label: "HUN", value: petState.hunger, color: .orange)
             statBar(label: "HAP", value: petState.happiness, color: .green)
             statBar(label: "HP", value: petState.health, color: .red)
@@ -52,13 +48,13 @@ struct StatsView: View {
     private func statBar(label: String, value: Int, color: Color) -> some View {
         VStack(spacing: 2) {
             Text(label)
-                .font(.system(size: 7, design: .monospaced))
+                .font(Constants.Fonts.code(size: Constants.Fonts.tinyFont))
                 .foregroundColor(.white.opacity(0.5))
-            HStack(spacing: 2) {
+            HStack(spacing: 1) {
                 ForEach(0..<4, id: \.self) { i in
-                    Text(i < value ? "♥" : "♡")
-                        .font(.system(size: 9))
-                        .foregroundColor(i < value ? color : .gray.opacity(0.4))
+                    Text(i < value ? "\u{2588}" : "\u{2591}")
+                        .font(Constants.Fonts.code(size: Constants.Fonts.statsFont))
+                        .foregroundColor(i < value ? color : .gray.opacity(0.3))
                 }
             }
         }

@@ -1,5 +1,6 @@
 import Foundation
 import AppKit
+import SwiftUI
 
 /// Central constants for the Nikkogotchi app
 enum Constants {
@@ -101,9 +102,17 @@ enum Constants {
     // MARK: - Fonts
 
     enum Fonts {
+        private static let familyName = "Google Sans Code"
+
+        static func code(size: CGFloat, weight: Font.Weight = .regular) -> Font {
+            Font.custom(familyName, size: size).weight(weight)
+        }
+
         static let asciiSmall: CGFloat = 8
         static let asciiLarge: CGFloat = 12
         static let statsFont: CGFloat = 10
-        static let buttonFont: CGFloat = 14
+        static let buttonFont: CGFloat = 11
+        static let labelFont: CGFloat = 9
+        static let tinyFont: CGFloat = 7
     }
 }
